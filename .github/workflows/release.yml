@@ -1,0 +1,34 @@
+name: Release
+
+# A tag <id>-v<version> (for example openkodo-v0.1.0) publishes that plugin's package
+on:
+  push:
+    tags: ["*-v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: node scripts/check.mjs
+      - name: Pack the tagged plugin
+        id: pack
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          id="${TAG%-v*}"
+          version="${TAG##*-v}"
+          test -d "plugins/$id" || { echo "no plugin $id"; exit 1; }
+          actual=$(node -p "require('./plugins/$id/plugin.json').version")
+          test "$actual" = "$version" || { echo "tag says $version, plugin.json says $actual"; exit 1; }
+          echo "file=$(scripts/pack.sh "$id")" >> "$GITHUB_OUTPUT"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          FILE: ${{ steps.pack.outputs.file }}
+        run: gh release create "$TAG" "$FILE" --title "$TAG" --notes "Open the .plyfold-plugin file with Plyfold (0.21 or later), or use Settings, Plugins, Install from file."
