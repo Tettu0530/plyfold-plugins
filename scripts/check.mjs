@@ -1,5 +1,6 @@
 // Checks every plugin folder the way Plyfold's loader does for the parts that can go wrong in a pull request:
-// the manifest parses, its id matches the folder, it uses schema 1 and https URLs, and its files stay small.
+// the manifest parses, its id matches the folder, it uses a schema Plyfold reads (1 to 6) and https URLs, and its files
+// stay small.
 // Plyfold still checks everything again when a package is installed.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -29,7 +30,7 @@ for (const id of readdirSync(root)) {
     fail(id, `plugin.json: ${e.message}`);
     continue;
   }
-  if (m.schema !== 1) fail(id, "schema must be 1");
+  if (!Number.isInteger(m.schema) || m.schema < 1 || m.schema > 6) fail(id, "schema must be 1 to 6");
   if (m.id !== id || !ID.test(id)) fail(id, "id must match the folder (lowercase letters, digits and dashes)");
   if (typeof m.version !== "string" || !/^\d+\.\d+\.\d+/.test(m.version)) fail(id, "version must be x.y.z");
   for (const url of JSON.stringify(m).match(/"[a-z]+:\/\/[^"]*"/g) ?? []) {

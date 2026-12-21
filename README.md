@@ -5,6 +5,7 @@ Official plugins for [Plyfold](https://github.com/Tettu0530/plyfold), released a
 | Plugin | What it adds |
 |---|---|
 | [openkodo](plugins/openkodo) | [OpenKodo](https://openkodo.dev) as a provider for Claude Code and Codex profiles: base URLs, the model list and the 5-hour, 7-day and plan usage windows |
+| [claude-context](plugins/claude-context) | What fills a Claude Code session's context window (system prompt, tools, MCP, skills, the conversation, free space), read from its `/context` command and shown under the context meter. Needs Plyfold 0.27 |
 
 ## Install
 
@@ -18,11 +19,13 @@ OpenKodo.
 
 ## Write a plugin
 
-Plugins are declarative: a folder with a `plugin.json` and the files it names, with no code that runs. The format is
-described in Plyfold's [docs/plugins.md](https://github.com/Tettu0530/plyfold/blob/main/docs/plugins.md).
+A plugin is a folder with a `plugin.json` and the files it names. Most parts are declarations; scripts (such as a
+context reader's transform) run in Plyfold's sandbox with no files, keys or network. The format is described in
+Plyfold's [plugin guide](https://github.com/Tettu0530/plyfold/blob/main/docs/plugin-guide.md).
 
 1. Add a folder under `plugins/` named after the plugin id.
-2. `node scripts/check.mjs` checks the manifests, and `scripts/pack.sh <id>` builds `dist/<id>-<version>.plyfold-plugin`.
+2. `node scripts/check.mjs` checks the manifests, `tests/*.test.mjs` run the scripts on sample input, and
+   `scripts/pack.sh <id>` builds `dist/<id>-<version>.plyfold-plugin`.
 3. Try the package in Plyfold, then open a pull request.
 
 Releases are made by pushing a tag `<id>-v<version>` that matches the plugin's `version`.
