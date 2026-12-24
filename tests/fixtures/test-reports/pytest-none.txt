@@ -1,0 +1,6 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.13, pytest-9.2.0, pluggy-1.7.0
+rootdir: /work/py
+collected 9 items / 9 deselected / 0 selected
+
+============================ 9 deselected in 0.01s =============================

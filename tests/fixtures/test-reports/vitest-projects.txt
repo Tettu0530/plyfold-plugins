@@ -1,0 +1,50 @@
+
+ RUN  v5.1.2 /work/js
+
+ ❯ |unit| proj/a.test.ts (2 tests | 2 failed) 6ms
+   ❯ same 1 (1)
+     × one 3ms
+   ❯ same 2 (1)
+     × one 0ms
+ ❯ |other one| vt/math.test.ts (4 tests | 1 failed | 1 skipped | 1 todo) 10ms
+   ❯ math (4)
+     × rounds > down 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| proj/a.test.ts > same 1 > one
+ FAIL  |unit| proj/a.test.ts > same 2 > one
+Error: same reason
+ ❯ proj/a.test.ts:2:66
+      1| import { beforeAll, describe, expect, it } from "vitest";
+      2| describe.each([1, 2])("same %i", () => { it("one", () => { throw new E…
+       |                                                                  ^
+      3|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |other one| vt/math.test.ts > math > rounds > down
+AssertionError: expected 3 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 3
+
+ ❯ vt/math.test.ts:5:29
+      3|   it("adds", () => expect(1 + 1).toBe(2));
+      4|   it("rounds > down", () => {
+      5|     expect(Math.round(2.5)).toBe(2);
+       |                             ^
+      6|   });
+      7|   it.skip("divides", () => {});
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 1 passed | 1 skipped | 1 todo (6)
+   Start at  08:49:41
+   Duration  198ms (transform 52%, import 22%, tests 18%, worker 8%)
+

@@ -1,0 +1,30 @@
+# example.com/lab/broken [example.com/lab/broken.test]
+broken/b_test.go:3:28: undefined: nope
+FAIL	example.com/lab/broken [build failed]
+--- FAIL: TestRounds (0.00s)
+    calc_test.go:4: got 3, want 2
+--- FAIL: TestTable (0.00s)
+    --- FAIL: TestTable/odd_one (0.00s)
+        calc_test.go:8: odd
+FAIL
+FAIL	example.com/lab/calc	0.470s
+?   	example.com/lab/none	[no test files]
+ok  	example.com/lab/ok	0.810s
+--- FAIL: TestPanics (0.00s)
+panic: assignment to entry in nil map [recovered, repanicked]
+
+goroutine 6 [running]:
+testing.tRunner.func1.2({0x1031f67d0, 0x103230f30})
+	/work/dl/go/src/testing/testing.go:2125 +0x1a0
+testing.tRunner.func1()
+	/work/dl/go/src/testing/testing.go:2128 +0x2c8
+panic({0x1031f67d0?, 0x103230f30?})
+	/work/dl/go/src/runtime/panic.go:859 +0x120
+example.com/lab/text.TestPanics(0x434f7ec48488?)
+	/work/go/text/text_test.go:4 +0x34
+testing.tRunner(0x434f7ec48488, 0x103213740)
+	/work/dl/go/src/testing/testing.go:2195 +0xc4
+created by testing.(*T).Run in goroutine 1
+	/work/dl/go/src/testing/testing.go:2260 +0x3b8
+FAIL	example.com/lab/text	1.138s
+FAIL

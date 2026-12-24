@@ -1,0 +1,36 @@
+
+ RUN  v5.1.2 /work/js
+
+ ✓ vt/math.test.ts > math > adds 2ms
+ × vt/math.test.ts > math > rounds > down 7ms
+   → expected 3 to be 2 // Object.is equality
+ ↓ vt/math.test.ts > math > divides
+ □ vt/math.test.ts > math > powers
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  vt/math.test.ts > math > rounds > down
+AssertionError: expected 3 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 3
+
+ ❯ vt/math.test.ts:5:29
+      3|   it("adds", () => expect(1 + 1).toBe(2));
+      4|   it("rounds > down", () => {
+      5|     expect(Math.round(2.5)).toBe(2);
+       |                             ^
+      6|   });
+      7|   it.skip("divides", () => {});
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 1 skipped | 1 todo (4)
+   Start at  08:48:12
+   Duration  434ms (import 32%, tests 30%, transform 24%, worker 14%, environment 1%)
+

@@ -1,0 +1,47 @@
+{
+  "schema": 2,
+  "id": "test-reports",
+  "name": "Test reports",
+  "version": "0.1.0",
+  "description": "Counts and failures from pytest, Vitest, Jest, go test and ESLint, shown beside each check in Compare",
+  "permissions": [],
+  "reports": [
+    {
+      "id": "vitest",
+      "name": "Vitest",
+      "commands": ["vitest", "npx vitest", "pnpm vitest", "pnpm exec vitest", "yarn vitest", "bunx vitest"],
+      "transform": "report.js"
+    },
+    {
+      "id": "jest",
+      "name": "Jest",
+      "commands": ["jest", "npx jest", "pnpm jest", "pnpm exec jest", "yarn jest", "bunx jest"],
+      "transform": "report.js"
+    },
+    {
+      "id": "pytest",
+      "name": "pytest",
+      "commands": ["pytest", "python -m pytest", "python3 -m pytest", "uv run pytest", "uv run python -m pytest", "poetry run pytest", "uvx pytest"],
+      "transform": "report.js"
+    },
+    { "id": "go-test", "name": "go test, by package", "commands": ["go test"], "transform": "report.js" },
+    {
+      "id": "eslint",
+      "name": "ESLint",
+      "commands": ["eslint", "npx eslint", "pnpm eslint", "pnpm exec eslint", "yarn eslint", "bunx eslint"],
+      "transform": "report.js"
+    },
+    {
+      "id": "test-script",
+      "name": "Test script",
+      "commands": ["npm test", "npm run test", "pnpm test", "pnpm run test", "yarn test", "yarn run test", "bun run test", "make test"],
+      "transform": "report.js"
+    },
+    {
+      "id": "lint-script",
+      "name": "Lint script",
+      "commands": ["npm run lint", "pnpm lint", "pnpm run lint", "yarn lint", "yarn run lint", "bun run lint", "make lint"],
+      "transform": "report.js"
+    }
+  ]
+}
