@@ -1,0 +1,23 @@
+FAIL jt/math.spec.js
+  ● math › rounds down
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 3
+
+      2 |   it("adds", () => expect(1 + 1).toBe(2));
+      3 |   it("rounds down", () => {
+    > 4 |     expect(Math.round(2.5)).toBe(2);
+        |                             ^
+      5 |   });
+      6 |   it.skip("divides", () => {});
+      7 |   it.todo("powers");
+
+      at Object.toBe (jt/math.spec.js:4:29)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 skipped, 1 todo, 1 passed, 4 total
+Snapshots:   0 total
+Time:        0.199 s, estimated 1 s
+Ran all test suites matching math.

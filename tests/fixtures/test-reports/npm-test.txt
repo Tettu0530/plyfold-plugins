@@ -1,0 +1,77 @@
+
+> test
+> vitest run
+
+
+ RUN  v5.1.2 /work/js
+
+ ❯ vt/broken.test.ts (0 test)
+ ❯ vt/text.test.ts (2 tests | 1 failed) 7ms
+   × joins 6ms
+ ❯ vt/math.test.ts (4 tests | 1 failed | 1 skipped | 1 todo) 6ms
+   ❯ math (4)
+     × rounds > down 4ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  vt/broken.test.ts [ vt/broken.test.ts ]
+Error: Cannot find module './missing' imported from /work/js/vt/broken.test.ts
+ ❯ vt/broken.test.ts:1:30
+      1| import { it } from "vitest"; import "./missing"; it("never", () => {});
+       |                              ^
+      2|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  vt/math.test.ts > math > rounds > down
+AssertionError: expected 3 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 3
+
+ ❯ vt/math.test.ts:5:29
+      3|   it("adds", () => expect(1 + 1).toBe(2));
+      4|   it("rounds > down", () => {
+      5|     expect(Math.round(2.5)).toBe(2);
+       |                             ^
+      6|   });
+      7|   it.skip("divides", () => {});
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  vt/text.test.ts > joins
+AssertionError: expected { a: 1, b: [ 1, 2 ] } to deeply equal { a: 1, b: [ 1, 3 ] }
+
+- Expected
++ Received
+
+  {
+    "a": 1,
+    "b": [
+      1,
+-     3,
++     2,
+    ],
+  }
+
+ ❯ vt/text.test.ts:2:47
+      1| import { expect, it } from "vitest";
+      2| it("joins", () => expect({ a: 1, b: [1, 2] }).toEqual({ a: 1, b: [1, 3…
+       |                                               ^
+      3| it("trims", () => expect(" a ".trim()).toBe("a"));
+      4|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  3 failed | 1 passed (4)
+      Tests  2 failed | 3 passed | 1 skipped | 1 todo (7)
+   Start at  08:48:19
+   Duration  135ms (import 35%, tests 27%, transform 19%, worker 18%, environment 1%)
+

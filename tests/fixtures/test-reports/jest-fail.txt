@@ -1,0 +1,46 @@
+FAIL jt/throw.spec.js
+  ● throws
+
+    TypeError: no such thing
+
+    > 1 | it("throws", () => { throw new TypeError("no such thing"); });
+        |                            ^
+      2 |
+
+      at Object.<anonymous> (jt/throw.spec.js:1:28)
+
+FAIL jt/broken.spec.js
+  ● Test suite failed to run
+
+    Cannot find module './missing' from 'jt/broken.spec.js'
+
+    > 1 | require("./missing"); it("never", () => {});
+        | ^
+      2 |
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:1031:11)
+      at Object.require (jt/broken.spec.js:1:1)
+
+FAIL jt/math.spec.js
+  ● math › rounds down
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 3
+
+      2 |   it("adds", () => expect(1 + 1).toBe(2));
+      3 |   it("rounds down", () => {
+    > 4 |     expect(Math.round(2.5)).toBe(2);
+        |                             ^
+      5 |   });
+      6 |   it.skip("divides", () => {});
+      7 |   it.todo("powers");
+
+      at Object.toBe (jt/math.spec.js:4:29)
+
+Test Suites: 3 failed, 1 passed, 4 total
+Tests:       2 failed, 1 skipped, 1 todo, 2 passed, 6 total
+Snapshots:   0 total
+Time:        0.549 s
+Ran all test suites.

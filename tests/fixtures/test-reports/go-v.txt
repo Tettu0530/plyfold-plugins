@@ -1,0 +1,22 @@
+=== RUN   TestAdds
+--- PASS: TestAdds (0.00s)
+=== RUN   TestRounds
+    calc_test.go:4: got 3, want 2
+--- FAIL: TestRounds (0.00s)
+=== RUN   TestSkips
+    calc_test.go:5: later
+--- SKIP: TestSkips (0.00s)
+=== RUN   TestTable
+=== RUN   TestTable/even
+=== RUN   TestTable/odd_one
+    calc_test.go:8: odd
+--- FAIL: TestTable (0.00s)
+    --- PASS: TestTable/even (0.00s)
+    --- FAIL: TestTable/odd_one (0.00s)
+FAIL
+FAIL	example.com/lab/calc	0.575s
+=== RUN   TestOne
+--- PASS: TestOne (0.00s)
+PASS
+ok  	example.com/lab/ok	0.323s
+FAIL

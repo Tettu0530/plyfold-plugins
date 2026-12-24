@@ -6,6 +6,7 @@ Official plugins for [Plyfold](https://github.com/Tettu0530/plyfold), released a
 |---|---|
 | [openkodo](plugins/openkodo) | [OpenKodo](https://openkodo.dev) as a provider for Claude Code and Codex profiles: base URLs, the model list and the 5-hour, 7-day and plan usage windows |
 | [claude-context](plugins/claude-context) | What fills a Claude Code session's context window (system prompt, tools, MCP, skills, the conversation, free space), read from its `/context` command and shown under the context meter. Needs Plyfold 0.27 |
+| [test-reports](plugins/test-reports) | Counts and failures (test name, file and line, reason) from pytest, Vitest, Jest, `go test` and ESLint, shown beside each check in Compare |
 
 ## Install
 
@@ -17,6 +18,21 @@ shows what the plugin adds, and for a provider which hosts it sends requests to,
 To use the OpenKodo plugin, create a Claude Code or Codex profile, choose "Custom provider", pick OpenKodo and paste
 an `ok_live_…` key from the OpenKodo console. The icon is a generic one; this repository is not affiliated with
 OpenKodo.
+
+### Test reports
+
+Set your checks in Settings → Repositories, then run them in Compare. The plugin reads:
+
+- the tools themselves: `pytest`, `npx vitest run`, `npx jest`, `go test ./...`, `npx eslint .` and the like
+- scripts that run them: `npm test`, `pnpm test`, `yarn test`, `make test`, `npm run lint` and the like
+
+Good to know:
+
+- The command has to start with one of these. `cd web && npm test` is not read; `npm test --prefix web` is.
+- A test file that fails to load counts as one failure.
+- `go test` counts packages, because its output does not say how many tests passed.
+- ESLint counts errors, not warnings, and shows nothing when there are none.
+- Plyfold keeps the last 32 K characters of the output. When the numbers cannot be read from them for sure, none are shown.
 
 ## Write a plugin
 

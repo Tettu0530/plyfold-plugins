@@ -1,0 +1,45 @@
+.FsxF.EF.                                                                [100%]
+==================================== ERRORS ====================================
+__________________________ ERROR at setup of test_db ___________________________
+
+    @pytest.fixture
+>   def db(): raise RuntimeError("no database")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: no database
+
+tests/test_math.py:12: RuntimeError
+=================================== FAILURES ===================================
+_________________________________ test_rounds __________________________________
+
+    def test_rounds():
+>       assert round(2.6) == 2
+E       assert 3 == 2
+E        +  where 3 = round(2.6)
+
+tests/test_math.py:4: AssertionError
+_________________________________ test_even[1] _________________________________
+
+n = 1
+
+    @pytest.mark.parametrize("n", [1, 2])
+>   def test_even(n): assert n % 2 == 0, f"{n} is odd"
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: 1 is odd
+E   assert (1 % 2) == 0
+
+tests/test_math.py:10: AssertionError
+______________________________ TestBox.test_open _______________________________
+
+self = <test_math.TestBox object at 0x1075ea710>
+
+>   def test_open(self): raise ValueError("box - is shut")
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: box - is shut
+
+tests/test_math.py:15: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_math.py::test_rounds - assert 3 == 2
+FAILED tests/test_math.py::test_even[1] - AssertionError: 1 is odd
+FAILED tests/test_math.py::TestBox::test_open - ValueError: box - is shut
+ERROR tests/test_math.py::test_db - RuntimeError: no database
+3 failed, 3 passed, 1 skipped, 1 xfailed, 1 error in 0.03s
