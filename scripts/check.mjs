@@ -55,6 +55,10 @@ for (const p of registry.plugins ?? []) {
   const url = `https://github.com/Tettu0530/plyfold-plugins/releases/download/${p.id}-v${p.version}/${p.id}-${p.version}.plyfold-plugin`;
   if (p.package?.url !== url) fail(where, `the package must be ${url}`);
   if (!/^[0-9a-f]{64}$/.test(p.package?.sha256 ?? "")) fail(where, "sha256 must be 64 hex digits");
+  const file = new URL(`../thumbnails/${p.id}.svg`, import.meta.url);
+  const svg = existsSync(file) ? readFileSync(file, "utf8").trim() : undefined;
+  if (svg !== p.thumbnail) fail(where, "the thumbnail differs from thumbnails/: run node scripts/registry.mjs thumbnails");
+  if (svg && (!svg.startsWith("<svg") || svg.length > 32 * 1024)) fail(where, "a thumbnail is an SVG of at most 32 KB");
   if (!p.name || !p.description || !Number.isInteger(p.schema)) fail(where, "name, description and schema are needed");
 }
 if (!failed) console.log(`registry.json: ${seen.size} plugins`);

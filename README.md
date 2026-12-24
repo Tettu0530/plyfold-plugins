@@ -27,7 +27,9 @@ Plyfold's [plugin guide](https://github.com/Tettu0530/plyfold/blob/main/docs/plu
 1. Add a folder under `plugins/` named after the plugin id.
 2. `node scripts/check.mjs` checks the manifests, `tests/*.test.mjs` run the scripts on sample input, and
    `scripts/pack.sh <id>` builds `dist/<id>-<version>.plyfold-plugin`.
-3. Try the package in Plyfold, then open a pull request.
+3. Optionally draw `thumbnails/<id>.svg` for its card in Plyfold: 2:1, on a dark background, 32 KB at most, with no
+   links to other files. `node scripts/registry.mjs thumbnails` copies it into the list once the plugin is released.
+4. Try the package in Plyfold, then open a pull request.
 
 Releases are made by pushing a tag `<id>-v<version>` that matches the plugin's `version`. The release workflow then
 writes the package's address and SHA-256 to [registry.json](registry.json), the list Plyfold reads. Plyfold installs a
