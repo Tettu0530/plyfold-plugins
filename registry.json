@@ -17,13 +17,13 @@
     {
       "id": "openkodo",
       "name": "OpenKodo",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "OpenKodo as a provider for Claude Code and Codex profiles, with its models and usage limits",
       "schema": 1,
       "package": {
-        "url": "https://github.com/Tettu0530/plyfold-plugins/releases/download/openkodo-v0.1.0/openkodo-0.1.0.plyfold-plugin",
-        "sha256": "dc7ddbc24ed1aadd7962d24d1da5f45033461ff90170b09fd8081b48601cb9c8",
-        "size": 764
+        "url": "https://github.com/Tettu0530/plyfold-plugins/releases/download/openkodo-v0.1.1/openkodo-0.1.1.plyfold-plugin",
+        "sha256": "e963c4113059a6cde4419dc792abccdaffc7f36733cdb0cecc8a7cd1687b8b71",
+        "size": 820
       },
       "thumbnail": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\"><g transform=\"translate(52 44) scale(3)\" stroke=\"#fafafa\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z\"/></g><g><rect x=\"156\" y=\"52\" width=\"112\" height=\"8\" rx=\"4\" fill=\"#262626\"/><rect x=\"156\" y=\"52\" width=\"42\" height=\"8\" rx=\"4\" fill=\"#fafafa\"/><rect x=\"156\" y=\"76\" width=\"112\" height=\"8\" rx=\"4\" fill=\"#262626\"/><rect x=\"156\" y=\"76\" width=\"74\" height=\"8\" rx=\"4\" fill=\"#b5b5b5\"/><rect x=\"156\" y=\"100\" width=\"112\" height=\"8\" rx=\"4\" fill=\"#262626\"/><rect x=\"156\" y=\"100\" width=\"28\" height=\"8\" rx=\"4\" fill=\"#8a8a8a\"/></g></svg>"
     }
