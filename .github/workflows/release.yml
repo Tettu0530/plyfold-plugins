@@ -1,12 +1,17 @@
 name: Release
 
-# A tag <id>-v<version> (for example openkodo-v0.1.0) publishes that plugin's package
+# A tag <id>-v<version> (for example openkodo-v0.1.0) publishes that plugin's package and puts it in registry.json on
+# main, the list Plyfold reads
 on:
   push:
     tags: ["*-v*"]
 
 permissions:
   contents: write
+
+# One at a time: each release commits to registry.json
+concurrency:
+  group: release
 
 jobs:
   release:
@@ -31,4 +36,21 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
           FILE: ${{ steps.pack.outputs.file }}
-        run: gh release create "$TAG" "$FILE" --title "$TAG" --notes "Open the .plyfold-plugin file with Plyfold (0.21 or later), or use Settings, Plugins, Install from file."
+        run: gh release create "$TAG" "$FILE" --title "$TAG" --notes "Open the .plyfold-plugin file with Plyfold (0.21 or later), or add the plugin from Plyfold's Plugins screen."
+      - name: List it in registry.json
+        env:
+          FILE: ${{ steps.pack.outputs.file }}
+          ID: ${{ steps.pack.outputs.id }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          # The entry comes from the tagged manifest and the published file; the list is main's
+          node scripts/registry.mjs entry "$ID" "$FILE" > "$RUNNER_TEMP/entry.json"
+          git fetch --depth 1 origin main
+          git switch --force-create main FETCH_HEAD
+          node scripts/registry.mjs add "$RUNNER_TEMP/entry.json"
+          node scripts/check.mjs
+          if git diff --quiet registry.json; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "List $TAG in the registry" registry.json
+          git push origin main
