@@ -9,7 +9,8 @@ Official plugins for [Plyfold](https://github.com/Tettu0530/plyfold), released a
 
 ## Install
 
-Download a `.plyfold-plugin` file from [Releases](https://github.com/Tettu0530/plyfold-plugins/releases) and open it with
+In Plyfold, open the Plugins screen (the puzzle icon at the left edge of the window) and add one from "Official
+plugins". Versions of Plyfold without that list can install a file: download a `.plyfold-plugin` from [Releases](https://github.com/Tettu0530/plyfold-plugins/releases) and open it with
 Plyfold 0.21 or later (double-click it, drop it on the window, or use Settings → Plugins → Install from file). Plyfold
 shows what the plugin adds, and for a provider which hosts it sends requests to, before installing it.
 
@@ -28,7 +29,9 @@ Plyfold's [plugin guide](https://github.com/Tettu0530/plyfold/blob/main/docs/plu
    `scripts/pack.sh <id>` builds `dist/<id>-<version>.plyfold-plugin`.
 3. Try the package in Plyfold, then open a pull request.
 
-Releases are made by pushing a tag `<id>-v<version>` that matches the plugin's `version`.
+Releases are made by pushing a tag `<id>-v<version>` that matches the plugin's `version`. The release workflow then
+writes the package's address and SHA-256 to [registry.json](registry.json), the list Plyfold reads. Plyfold installs a
+package only when it matches that SHA-256. To take a plugin off the list, remove its entry in a pull request.
 
 ## License
 

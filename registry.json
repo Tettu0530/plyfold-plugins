@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "plugins": [
+    {
+      "id": "claude-context",
+      "name": "Claude Code context",
+      "version": "0.1.0",
+      "description": "Read what fills a Claude Code session's context window from its /context command",
+      "schema": 6,
+      "package": {
+        "url": "https://github.com/Tettu0530/plyfold-plugins/releases/download/claude-context-v0.1.0/claude-context-0.1.0.plyfold-plugin",
+        "sha256": "09336175c95d1834eef700c9f4e0435ea5ad36075aa6230cd3d957459db53985",
+        "size": 1355
+      }
+    },
+    {
+      "id": "openkodo",
+      "name": "OpenKodo",
+      "version": "0.1.0",
+      "description": "OpenKodo as a provider for Claude Code and Codex profiles, with its models and usage limits",
+      "schema": 1,
+      "package": {
+        "url": "https://github.com/Tettu0530/plyfold-plugins/releases/download/openkodo-v0.1.0/openkodo-0.1.0.plyfold-plugin",
+        "sha256": "dc7ddbc24ed1aadd7962d24d1da5f45033461ff90170b09fd8081b48601cb9c8",
+        "size": 764
+      }
+    }
+  ]
+}

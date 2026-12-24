@@ -1,8 +1,8 @@
 // Checks every plugin folder the way Plyfold's loader does for the parts that can go wrong in a pull request:
 // the manifest parses, its id matches the folder, it uses a schema Plyfold reads (1 to 6) and https URLs, and its files
-// stay small.
+// stay small. registry.json, the list Plyfold reads, must name plugins of this repository and their own releases.
 // Plyfold still checks everything again when a package is installed.
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const root = new URL("../plugins/", import.meta.url).pathname;
@@ -32,6 +32,8 @@ for (const id of readdirSync(root)) {
   }
   if (!Number.isInteger(m.schema) || m.schema < 1 || m.schema > 6) fail(id, "schema must be 1 to 6");
   if (m.id !== id || !ID.test(id)) fail(id, "id must match the folder (lowercase letters, digits and dashes)");
+  if (typeof m.name !== "string" || !m.name.trim()) fail(id, "name is missing");
+  if (typeof m.description !== "string" || !m.description.trim()) fail(id, "description is missing (Plyfold's list shows it)");
   if (typeof m.version !== "string" || !/^\d+\.\d+\.\d+/.test(m.version)) fail(id, "version must be x.y.z");
   for (const url of JSON.stringify(m).match(/"[a-z]+:\/\/[^"]*"/g) ?? []) {
     if (!url.startsWith('"https://')) fail(id, `only https URLs: ${url}`);
@@ -42,4 +44,18 @@ for (const id of readdirSync(root)) {
   if (bytes > 4 * 1024 * 1024) fail(id, "more than 4 MB");
   if (!failed) console.log(`${id} ${m.version}: ok`);
 }
+const registry = JSON.parse(readFileSync(new URL("../registry.json", import.meta.url), "utf8"));
+if (registry.format !== 1 || !Array.isArray(registry.plugins)) fail("registry.json", "format must be 1, with a list of plugins");
+const seen = new Set();
+for (const p of registry.plugins ?? []) {
+  const where = `registry.json ${p.id}`;
+  if (seen.has(p.id)) fail(where, "listed twice");
+  seen.add(p.id);
+  if (!ID.test(p.id) || !existsSync(join(root, p.id, "plugin.json"))) fail(where, "no such plugin in plugins/");
+  const url = `https://github.com/Tettu0530/plyfold-plugins/releases/download/${p.id}-v${p.version}/${p.id}-${p.version}.plyfold-plugin`;
+  if (p.package?.url !== url) fail(where, `the package must be ${url}`);
+  if (!/^[0-9a-f]{64}$/.test(p.package?.sha256 ?? "")) fail(where, "sha256 must be 64 hex digits");
+  if (!p.name || !p.description || !Number.isInteger(p.schema)) fail(where, "name, description and schema are needed");
+}
+if (!failed) console.log(`registry.json: ${seen.size} plugins`);
 process.exit(failed ? 1 : 0);
