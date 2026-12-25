@@ -28,7 +28,7 @@ Set your checks in Settings → Repositories, then run them in Compare. The plug
 
 Good to know:
 
-- The command has to start with one of these. `cd web && npm test` is not read; `npm test --prefix web` is.
+- The command has to start with one of these. From Plyfold 0.30.1 it may come after `cd <folder> &&`, as in `cd web && npm test`.
 - A test file that fails to load counts as one failure.
 - `go test` counts packages, because its output does not say how many tests passed.
 - ESLint counts errors, not warnings, and shows nothing when there are none.
