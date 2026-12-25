@@ -26,6 +26,19 @@
         "size": 820
       },
       "thumbnail": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\"><g transform=\"translate(52 44) scale(3)\" stroke=\"#fafafa\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z\"/></g><g><rect x=\"156\" y=\"52\" width=\"112\" height=\"8\" rx=\"4\" fill=\"#262626\"/><rect x=\"156\" y=\"52\" width=\"42\" height=\"8\" rx=\"4\" fill=\"#fafafa\"/><rect x=\"156\" y=\"76\" width=\"112\" height=\"8\" rx=\"4\" fill=\"#262626\"/><rect x=\"156\" y=\"76\" width=\"74\" height=\"8\" rx=\"4\" fill=\"#b5b5b5\"/><rect x=\"156\" y=\"100\" width=\"112\" height=\"8\" rx=\"4\" fill=\"#262626\"/><rect x=\"156\" y=\"100\" width=\"28\" height=\"8\" rx=\"4\" fill=\"#8a8a8a\"/></g></svg>"
+    },
+    {
+      "id": "test-reports",
+      "name": "Test reports",
+      "version": "0.1.0",
+      "description": "Counts and failures from pytest, Vitest, Jest, go test and ESLint, shown beside each check in Compare",
+      "schema": 2,
+      "package": {
+        "url": "https://github.com/Tettu0530/plyfold-plugins/releases/download/test-reports-v0.1.0/test-reports-0.1.0.plyfold-plugin",
+        "sha256": "6f2fc684a312f2c06d0b846e9bc2a26c5c99375a5d6bcd2c9b2cc3182170bb1a",
+        "size": 3909
+      },
+      "thumbnail": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\"><rect x=\"48\" y=\"36\" width=\"224\" height=\"24\" rx=\"6\" fill=\"#262626\"/><path d=\"m58 48 3 3 6-6\" stroke=\"#34d399\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"78\" y=\"45\" width=\"84\" height=\"6\" rx=\"3\" fill=\"#a1a1a1\"/><rect x=\"238\" y=\"45\" width=\"24\" height=\"6\" rx=\"3\" fill=\"#a1a1a1\"/><rect x=\"48\" y=\"66\" width=\"224\" height=\"58\" rx=\"6\" fill=\"#262626\"/><path d=\"m59 75 6 6m0-6-6 6\" stroke=\"#f87171\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"78\" y=\"75\" width=\"64\" height=\"6\" rx=\"3\" fill=\"#a1a1a1\"/><rect x=\"208\" y=\"75\" width=\"24\" height=\"6\" rx=\"3\" fill=\"#a1a1a1\"/><rect x=\"246\" y=\"75\" width=\"16\" height=\"6\" rx=\"3\" fill=\"#f87171\"/><rect x=\"78\" y=\"92\" width=\"112\" height=\"6\" rx=\"3\" fill=\"#737373\"/><rect x=\"226\" y=\"92\" width=\"36\" height=\"6\" rx=\"3\" fill=\"#525252\"/><rect x=\"78\" y=\"107\" width=\"88\" height=\"6\" rx=\"3\" fill=\"#737373\"/><rect x=\"232\" y=\"107\" width=\"30\" height=\"6\" rx=\"3\" fill=\"#525252\"/></svg>"
     }
   ]
 }
